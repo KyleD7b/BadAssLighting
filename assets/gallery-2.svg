@@ -1,0 +1,32 @@
+﻿<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" preserveAspectRatio="xMidYMid slice" role="img" aria-label="HALO CLOSE-UP placeholder">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#141414"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </linearGradient>
+    <linearGradient id="am2" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffcf70"/>
+      <stop offset="1" stop-color="#ff6a00"/>
+    </linearGradient>
+    <radialGradient id="gl2" cx="50%" cy="42%" r="55%">
+      <stop offset="0" stop-color="#ff9500" stop-opacity="0.28"/>
+      <stop offset="1" stop-color="#ff9500" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="800" height="600" fill="url(#bg2)"/>
+  <rect width="800" height="600" fill="url(#gl2)"/>
+  <g transform="translate(400 250)" fill="none" stroke="url(#am2)" stroke-width="7">
+    <circle cx="-120" cy="0" r="40"/>
+    <circle cx="-40"  cy="0" r="40"/>
+    <circle cx="40"   cy="0" r="40"/>
+    <circle cx="120"  cy="0" r="40"/>
+  </g>
+  <g transform="translate(400 250)" fill="url(#am2)">
+    <circle cx="-120" cy="0" r="12"/>
+    <circle cx="-40"  cy="0" r="12"/>
+    <circle cx="40"   cy="0" r="12"/>
+    <circle cx="120"  cy="0" r="12"/>
+  </g>
+  <text x="400" y="430" text-anchor="middle" font-family="Anton, Impact, sans-serif" font-size="42" fill="#f2f2f2" letter-spacing="2">HALO CLOSE-UP</text>
+  <text x="400" y="470" text-anchor="middle" font-family="Barlow, sans-serif" font-size="18" fill="#8a8a8a" letter-spacing="3">PLACEHOLDER &#8226; SWAP ME</text>
+</svg>

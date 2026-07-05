@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Halo light rack at night">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#0d1017"/>
+      <stop offset="0.55" stop-color="#0a0a0a"/>
+      <stop offset="1" stop-color="#050505"/>
+    </linearGradient>
+    <radialGradient id="glow" cx="50%" cy="42%" r="45%">
+      <stop offset="0" stop-color="#ffb347" stop-opacity="0.55"/>
+      <stop offset="0.4" stop-color="#ff7a00" stop-opacity="0.18"/>
+      <stop offset="1" stop-color="#ff7a00" stop-opacity="0"/>
+    </radialGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#ffcf70"/>
+      <stop offset="1" stop-color="#ff6a00"/>
+    </linearGradient>
+    <linearGradient id="beam" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ffd27a" stop-opacity="0.5"/>
+      <stop offset="1" stop-color="#ffd27a" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1600" height="900" fill="url(#sky)"/>
+
+  <!-- distant ridgeline -->
+  <path d="M0 620 L220 560 L430 610 L640 540 L860 600 L1080 530 L1320 600 L1600 550 L1600 900 L0 900 Z"
+        fill="#0c0c0c"/>
+  <path d="M0 700 L280 660 L520 700 L780 650 L1040 705 L1320 660 L1600 700 L1600 900 L0 900 Z"
+        fill="#080808"/>
+
+  <!-- light beams -->
+  <polygon points="800,340 300,900 620,900" fill="url(#beam)" opacity="0.6"/>
+  <polygon points="800,340 1300,900 980,900" fill="url(#beam)" opacity="0.6"/>
+
+  <!-- central glow -->
+  <rect width="1600" height="900" fill="url(#glow)"/>
+
+  <!-- halo light rack silhouette -->
+  <g transform="translate(800 360)">
+    <!-- support bar -->
+    <rect x="-260" y="-8" width="520" height="16" rx="6" fill="#151515" stroke="#2a2a2a" stroke-width="2"/>
+    <!-- halo rings -->
+    <g fill="none" stroke="url(#amber)" stroke-width="9">
+      <circle cx="-170" cy="0" r="46"/>
+      <circle cx="-57"  cy="0" r="46"/>
+      <circle cx="57"   cy="0" r="46"/>
+      <circle cx="170"  cy="0" r="46"/>
+    </g>
+    <g fill="url(#amber)">
+      <circle cx="-170" cy="0" r="14"/>
+      <circle cx="-57"  cy="0" r="14"/>
+      <circle cx="57"   cy="0" r="14"/>
+      <circle cx="170"  cy="0" r="14"/>
+    </g>
+  </g>
+
+  <!-- side-by-side hint (front cage) -->
+  <g stroke="#111" stroke-width="10" fill="none" opacity="0.9">
+    <path d="M640 500 L680 720 M960 500 L920 720"/>
+    <path d="M660 620 L940 620"/>
+  </g>
+
+  <!-- vignette -->
+  <rect width="1600" height="900" fill="url(#glow)" opacity="0.15"/>
+</svg>
