@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BadAssLighting — Spec &amp; Installation Sheet</title>
+  <meta name="description" content="Specifications and installation instructions for BadAssLighting halo light racks." />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Anton&family=Barlow+Condensed:wght@600;700&family=Barlow:wght@400;500;600&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ===== Self-contained print-first styling (does not touch site CSS) ===== */
+    :root {
+      --ink:    #111;
+      --soft:   #555;
+      --line:   #d8d8d8;
+      --line-2: #bbb;
+      --accent: #d96b00;   /* print-safe amber (darker so it reads on paper) */
+      --panel:  #f6f6f6;
+      --maxw:   820px;
+    }
+    * { box-sizing: border-box; }
+    html, body { margin: 0; }
+    body {
+      background: #e9e9e9;
+      color: var(--ink);
+      font-family: "Barlow", system-ui, Segoe UI, Roboto, sans-serif;
+      font-size: 15px;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3 {
+      font-family: "Anton", "Barlow Condensed", Impact, sans-serif;
+      font-weight: 400;
+      letter-spacing: .4px;
+      text-transform: uppercase;
+      line-height: 1.05;
+      margin: 0 0 .35em;
+    }
+
+    /* Screen toolbar (hidden when printing) */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 10;
+      background: #0a0a0a;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 12px 20px;
+    }
+    .toolbar .tb-left { display: flex; align-items: center; gap: 12px; }
+    .toolbar a.back { color: #bbb; text-decoration: none; font-size: .9rem; }
+    .toolbar a.back:hover { color: #fff; }
+    .btn-print {
+      background: linear-gradient(135deg, #ff9500, #ff5e00);
+      color: #0a0a0a;
+      border: 0;
+      cursor: pointer;
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      font-size: 1rem;
+      padding: 11px 22px;
+      border-radius: 8px;
+    }
+    .btn-print:hover { filter: brightness(1.08); }
+
+    /* The printable sheet */
+    .sheet {
+      background: #fff;
+      max-width: var(--maxw);
+      margin: 22px auto;
+      padding: 40px 46px;
+      box-shadow: 0 10px 40px -18px rgba(0,0,0,.5);
+    }
+
+    .doc-head {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 20px;
+      border-bottom: 3px solid var(--ink);
+      padding-bottom: 16px;
+      margin-bottom: 22px;
+    }
+    .doc-head .logo { height: 40px; }
+    .doc-head .doc-title { text-align: right; }
+    .doc-head .doc-title h1 { font-size: 1.5rem; margin: 0; }
+    .doc-head .doc-title p { margin: 2px 0 0; color: var(--soft); font-size: .85rem; }
+
+    .product-line {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px 18px;
+      margin-bottom: 26px;
+      font-size: .9rem;
+      color: var(--soft);
+    }
+    .product-line strong { color: var(--ink); }
+
+    section.block { margin-bottom: 26px; break-inside: avoid; }
+    section.block > h2 {
+      font-size: 1.15rem;
+      border-left: 5px solid var(--accent);
+      padding-left: 10px;
+      margin-bottom: 12px;
+    }
+
+    /* Specs table */
+    table.specs {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: .92rem;
+    }
+    table.specs th, table.specs td {
+      text-align: left;
+      padding: 9px 12px;
+      border: 1px solid var(--line);
+      vertical-align: top;
+    }
+    table.specs tr:nth-child(even) td,
+    table.specs tr:nth-child(even) th { background: var(--panel); }
+    table.specs th {
+      width: 38%;
+      font-family: "Barlow Condensed", sans-serif;
+      text-transform: uppercase;
+      letter-spacing: .5px;
+      font-weight: 700;
+    }
+    .todo { color: var(--accent); font-style: italic; }
+
+    /* Lists */
+    ul.box-list { margin: 0; padding-left: 20px; }
+    ul.box-list li { margin-bottom: 5px; }
+
+    ol.steps { margin: 0; padding-left: 0; list-style: none; counter-reset: step; }
+    ol.steps li {
+      position: relative;
+      padding: 8px 0 8px 44px;
+      border-bottom: 1px solid var(--line);
+      break-inside: avoid;
+    }
+    ol.steps li:last-child { border-bottom: 0; }
+    ol.steps li::before {
+      counter-increment: step;
+      content: counter(step);
+      position: absolute;
+      left: 0; top: 8px;
+      width: 30px; height: 30px;
+      background: var(--accent);
+      color: #fff;
+      font-family: "Barlow Condensed", sans-serif;
+      font-weight: 700;
+      border-radius: 50%;
+      display: grid;
+      place-items: center;
+    }
+    ol.steps li strong { display: block; }
+
+    /* Wiring diagram placeholder */
+    .diagram {
+      border: 2px dashed var(--line-2);
+      border-radius: 8px;
+      background: var(--panel);
+      min-height: 180px;
+      display: grid;
+      place-items: center;
+      text-align: center;
+      color: var(--soft);
+      padding: 20px;
+    }
+    .diagram .todo { font-weight: 600; }
+
+    .callout {
+      background: #fff6ec;
+      border: 1px solid #f0c68a;
+      border-left: 5px solid var(--accent);
+      border-radius: 6px;
+      padding: 12px 14px;
+      font-size: .9rem;
+    }
+
+    .doc-foot {
+      border-top: 2px solid var(--ink);
+      margin-top: 30px;
+      padding-top: 14px;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: .82rem;
+      color: var(--soft);
+    }
+    .doc-foot a { color: var(--ink); text-decoration: none; }
+
+    /* ===================== PRINT ===================== */
+    @media print {
+      @page { margin: 14mm; }
+      body { background: #fff; font-size: 12px; }
+      .toolbar { display: none !important; }
+      .sheet {
+        margin: 0;
+        max-width: none;
+        padding: 0;
+        box-shadow: none;
+      }
+      a[href]:after { content: ""; } /* don't print raw URLs */
+      section.block { margin-bottom: 18px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Screen-only toolbar -->
+  <div class="toolbar">
+    <div class="tb-left">
+      <img src="assets/logo.svg" alt="BadAssLighting" style="height:26px" />
+      <a class="back" href="index.html">&larr; Back to site</a>
+    </div>
+    <button class="btn-print" onclick="window.print()">Download / Print PDF</button>
+  </div>
+
+  <!-- Printable document -->
+  <article class="sheet">
+    <div class="doc-head">
+      <img class="logo" src="assets/logo.svg" alt="BadAssLighting logo" />
+      <div class="doc-title">
+        <h1>Spec &amp; Installation Sheet</h1>
+        <p>Halo Light Rack for Side-by-Sides</p>
+      </div>
+    </div>
+
+    <div class="product-line">
+      <!-- TODO: fill in real product details -->
+      <span><strong>Model:</strong> <span class="todo">TODO — model name</span></span>
+      <span><strong>Part #:</strong> <span class="todo">TODO — SKU</span></span>
+      <span><strong>Rev:</strong> <span class="todo">TODO — v1.0</span></span>
+    </div>
+
+    <!-- SPECIFICATIONS -->
+    <section class="block">
+      <h2>Specifications</h2>
+      <table class="specs">
+        <tbody>
+          <tr><th>Rack Width</th><td class="todo">TODO — e.g. 48 in</td></tr>
+          <tr><th>Halo Diameter</th><td class="todo">TODO — e.g. 7 in</td></tr>
+          <tr><th>Total Output</th><td class="todo">TODO — e.g. 20,000 lumens</td></tr>
+          <tr><th>LED Count</th><td class="todo">TODO — e.g. 40 LEDs</td></tr>
+          <tr><th>Material</th><td class="todo">TODO — e.g. Powder-coated aluminum</td></tr>
+          <tr><th>Mounting</th><td class="todo">TODO — Bolt-on, no drilling</td></tr>
+          <tr><th>Voltage</th><td class="todo">TODO — 12V DC</td></tr>
+          <tr><th>Current Draw</th><td class="todo">TODO — e.g. 15A</td></tr>
+          <tr><th>Fitment</th><td class="todo">TODO — RZR, Maverick, Talon, etc.</td></tr>
+          <tr><th>Warranty</th><td class="todo">TODO — e.g. Limited lifetime</td></tr>
+        </tbody>
+      </table>
+    </section>
+
+    <!-- WHAT'S IN THE BOX -->
+    <section class="block">
+      <h2>What's In the Box</h2>
+      <!-- TODO: replace with real kit contents -->
+      <ul class="box-list">
+        <li class="todo">TODO — Halo light rack assembly (x1)</li>
+        <li class="todo">TODO — Mounting bracket set + hardware</li>
+        <li class="todo">TODO — Wiring harness with inline fuse</li>
+        <li class="todo">TODO — Rocker switch</li>
+        <li class="todo">TODO — Installation instructions (this sheet)</li>
+      </ul>
+    </section>
+
+    <!-- INSTALLATION -->
+    <section class="block">
+      <h2>Installation Instructions</h2>
+      <div class="callout" style="margin-bottom:14px;">
+        <strong>Before you start:</strong>
+        <span class="todo">TODO — tools required, estimated time, disconnect battery, etc.</span>
+      </div>
+      <ol class="steps">
+        <li>
+          <strong>Mount the brackets</strong>
+          <span class="todo">TODO — describe where/how brackets attach to the cage.</span>
+        </li>
+        <li>
+          <strong>Seat the rack</strong>
+          <span class="todo">TODO — set the rack onto the brackets and hand-thread hardware.</span>
+        </li>
+        <li>
+          <strong>Level &amp; torque</strong>
+          <span class="todo">TODO — align, then torque hardware to spec.</span>
+        </li>
+        <li>
+          <strong>Route the wiring harness</strong>
+          <span class="todo">TODO — path from rack to battery/switch, securing along the way.</span>
+        </li>
+        <li>
+          <strong>Connect power &amp; switch</strong>
+          <span class="todo">TODO — battery connections, fuse, and switch mounting.</span>
+        </li>
+        <li>
+          <strong>Test</strong>
+          <span class="todo">TODO — power on, confirm halo + main output, check for rattles.</span>
+        </li>
+      </ol>
+    </section>
+
+    <!-- WIRING DIAGRAM -->
+    <section class="block">
+      <h2>Wiring Diagram</h2>
+      <div class="diagram">
+        <div>
+          <div class="todo">TODO — Add real wiring diagram image here</div>
+          <div style="font-size:.8rem;margin-top:6px;">
+            Replace this box with an image, e.g. &lt;img src="assets/wiring.svg" alt="Wiring diagram"&gt;
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SAFETY & WARRANTY -->
+    <section class="block">
+      <h2>Safety &amp; Warranty</h2>
+      <ul class="box-list">
+        <li class="todo">TODO — Do not operate on public roads where prohibited.</li>
+        <li class="todo">TODO — Ensure fuse rating matches spec; never bypass the fuse.</li>
+        <li class="todo">TODO — Warranty terms and how to file a claim.</li>
+        <li class="todo">TODO — Care / cleaning notes.</li>
+      </ul>
+    </section>
+
+    <div class="doc-foot">
+      <!-- TODO: replace contact placeholders -->
+      <span>BadAssLighting &bull; <a href="mailto:sales@badasslighting.com">sales@badasslighting.com</a> &bull; <a href="tel:+10000000000">(000) 000-0000</a></span>
+      <span>badasslighting.com</span>
+    </div>
+  </article>
+
+</body>
+</html>

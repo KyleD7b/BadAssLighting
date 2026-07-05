@@ -301,6 +301,9 @@ h1, h2, h3 {
 }
 .spec-val { color: var(--muted); text-align: right; }
 
+.download-cta { text-align: center; margin-top: 34px; }
+.download-note { color: var(--muted); font-size: .95rem; margin: 12px 0 0; }
+
 /* ---------- Contact ---------- */
 .contact-wrap { max-width: 1000px; }
 .contact-grid {
